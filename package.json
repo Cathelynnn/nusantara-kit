@@ -1,6 +1,6 @@
 {
   "name": "nusantara-kit",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Zero-dependency toolkit for Indonesian data: Rupiah formatting, terbilang, NIK parser, phone numbers, NPWP.",
   "type": "module",
   "main": "./dist/index.js",
@@ -11,7 +11,9 @@
       "import": "./dist/index.js"
     }
   },
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
   "sideEffects": false,
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
@@ -19,7 +21,17 @@
     "typecheck": "tsc --noEmit",
     "prepublishOnly": "npm run typecheck && npm test && npm run build"
   },
-  "keywords": ["indonesia", "rupiah", "terbilang", "nik", "ktp", "npwp", "nomor-hp", "validator", "formatter"],
+  "keywords": [
+    "indonesia",
+    "rupiah",
+    "terbilang",
+    "nik",
+    "ktp",
+    "npwp",
+    "nomor-hp",
+    "validator",
+    "formatter"
+  ],
   "author": "Cathelynnn",
   "license": "MIT",
   "repository": {
@@ -28,7 +40,9 @@
   },
   "bugs": "https://github.com/Cathelynnn/nusantara-kit/issues",
   "homepage": "https://github.com/Cathelynnn/nusantara-kit#readme",
-  "engines": { "node": ">=18" },
+  "engines": {
+    "node": ">=18"
+  },
   "devDependencies": {
     "@types/node": "^22.0.0",
     "tsx": "^4.19.0",
