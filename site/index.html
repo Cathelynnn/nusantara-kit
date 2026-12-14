@@ -13,6 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.css">
 <style>
 :root{
   --mist:#eef3ec;--paddy:#dfe9d8;--sawah:#12382b;--moss:#4d6b5d;--ocean:#0e6e83;--kamboja:#f2c14e;--white:#fbfcf9;
@@ -20,6 +21,11 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
+html.lenis{scroll-behavior:auto}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.wi{display:inline-block;will-change:transform}
+.fx-hide{opacity:0}
+.tools li{border-radius:0;padding-left:14px!important;padding-right:14px!important;margin:0 -14px}
 body{margin:0;background:var(--mist);color:var(--sawah);font-family:var(--body);font-size:17px;line-height:1.55}
 a{color:var(--ocean);text-underline-offset:3px}
 :focus-visible{outline:3px solid var(--ocean);outline-offset:3px;border-radius:6px}
@@ -300,6 +306,78 @@ document.getElementById("copyBtn").addEventListener("click", async (e) => {
   catch { e.target.textContent = "Select to copy"; }
   setTimeout(() => e.target.textContent = "Copy", 1600);
 });
+</script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js"></script>
+<script type="module">
+import { animate, inView } from "https://cdn.jsdelivr.net/npm/motion@15.0.2/+esm";
+import { hover } from "https://cdn.jsdelivr.net/npm/motion-dom@15.0.2/+esm";
+
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const { gsap, ScrollTrigger, Lenis } = window;
+
+/* split a heading into words; elements like <mark> stay whole */
+function splitWords(el) {
+  const out = [];
+  [...el.childNodes].forEach((node) => {
+    const frag = document.createDocumentFragment();
+    const wrap = (inner) => { const w = document.createElement("span"), wi = document.createElement("span");
+      w.className = "w"; wi.className = "wi"; wi.append(inner); w.append(wi); out.push(wi); return w; };
+    if (node.nodeType === 3) {
+      node.textContent.split(/(\s+)/).forEach((part) => {
+        if (!part) return;
+        frag.append(/^\s+$/.test(part) ? document.createTextNode(part) : wrap(document.createTextNode(part)));
+      });
+    } else frag.append(wrap(node.cloneNode(true)));
+    node.replaceWith(frag);
+  });
+  return out;
+}
+
+if (!reduce && gsap && ScrollTrigger && Lenis) {
+  gsap.registerPlugin(ScrollTrigger);
+
+  /* Lenis smooth scroll, driven by GSAP's ticker so ScrollTrigger stays in sync */
+  const lenis = new Lenis({ autoRaf: false, anchors: true, lerp: 0.1 });
+  lenis.on("scroll", ScrollTrigger.update);
+  gsap.ticker.add((t) => lenis.raf(t * 1000));
+  gsap.ticker.lagSmoothing(0);
+
+  /* hero headline: words rise in once on load */
+  const h1 = document.getElementById("hero-words");
+  const waitHero = () => h1.querySelector("mark") ? gsap.from(splitWords(h1), { yPercent: 110, duration: .9, ease: "power4.out", stagger: .07, delay: .15 }) : requestAnimationFrame(waitHero);
+  waitHero();
+
+  /* section titles: each word appears as you scroll */
+  document.querySelectorAll("h2").forEach((h2) => {
+    gsap.from(splitWords(h2), {
+      yPercent: 115, opacity: 0, ease: "power3.out", stagger: .12,
+      scrollTrigger: { trigger: h2, start: "top 88%", end: "top 55%", scrub: .6 }
+    });
+  });
+
+  /* Motion: cards enter when they scroll into view */
+  const groups = [document.querySelectorAll(".tools li"), [document.querySelector(".pg")], [document.querySelector("pre.code"), document.querySelector(".start ul")]];
+  groups.forEach((els) => els.forEach((el, i) => {
+    if (!el) return;
+    el.classList.add("fx-hide");
+    inView(el, () => {
+      el.classList.remove("fx-hide");
+      animate(el, { opacity: [0, 1], y: [28, 0] }, { duration: .7, delay: (i % 4) * .07, ease: [.2, .7, .2, 1] });
+    }, { amount: .25 });
+  }));
+
+  /* Motion: hover */
+  hover(".tools li", (el) => {
+    animate(el, { x: 10, backgroundColor: "rgba(223,233,216,1)" }, { type: "spring", stiffness: 380, damping: 26 });
+    return () => animate(el, { x: 0, backgroundColor: "rgba(223,233,216,0)" }, { type: "spring", stiffness: 380, damping: 30 });
+  });
+  hover(".pg, pre.code, .install", (el) => {
+    animate(el, { y: -4, scale: 1.01 }, { type: "spring", stiffness: 300, damping: 22 });
+    return () => animate(el, { y: 0, scale: 1 }, { type: "spring", stiffness: 300, damping: 24 });
+  });
+}
 </script>
 </body>
 </html>
