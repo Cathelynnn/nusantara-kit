@@ -4,3 +4,8 @@ export { parseNik, isValidNik, type NikInfo, type ParseNikOptions } from "./nik.
 export { normalizePhone, isValidPhone, formatPhone, detectOperator, type Operator } from "./phone.js";
 export { formatNpwp, isValidNpwp } from "./npwp.js";
 export { PROVINSI } from "./provinsi.js";
+export { formatTanggal, parseTanggal, waktuRelatif, NAMA_HARI, NAMA_BULAN, type FormatTanggalOptions } from "./tanggal.js";
+export { isHariKerja, tambahHariKerja, hitungHariKerja, namaLiburTetap, LIBUR_TETAP, type HariKerjaOptions } from "./hari-kerja.js";
+export { formatAngka, singkatAngka } from "./angka.js";
+export { parsePlat, isValidPlat, KODE_PLAT, type PlatInfo } from "./plat.js";
+export { isValidKodePos, judul, slugify } from "./teks.js";

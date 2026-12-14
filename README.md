@@ -2,9 +2,9 @@
 
 [![npm](https://img.shields.io/npm/v/nusantara-kit)](https://www.npmjs.com/package/nusantara-kit) [![CI](https://github.com/Cathelynnn/nusantara-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/Cathelynnn/nusantara-kit/actions/workflows/ci.yml) ![license](https://img.shields.io/npm/l/nusantara-kit)
 
-Zero-dependency TypeScript toolkit for common Indonesian data: Rupiah, *terbilang*, NIK (KTP), mobile numbers, and NPWP.
+Zero-dependency TypeScript toolkit for common Indonesian data: Rupiah, *terbilang*, NIK (KTP), mobile numbers, NPWP, dates, working days, vehicle plates, and more.
 
-> 🇮🇩 Toolkit tanpa dependensi untuk data Indonesia: format Rupiah, terbilang, parser NIK, nomor HP, dan NPWP.
+> 🇮🇩 Toolkit tanpa dependensi untuk data Indonesia: format Rupiah, terbilang, parser NIK, nomor HP, NPWP, tanggal, hari kerja, plat nomor, dan lainnya.
 
 ```bash
 npm install nusantara-kit
@@ -72,6 +72,50 @@ formatNpwp("012345678901000"); // "01.234.567.8-901.000"
 isValidNpwp("3201011505900001"); // true (16-digit NIK-based NPWP)
 ```
 
+### Tanggal
+
+```ts
+formatTanggal(new Date(2026, 11, 14), { hari: true }); // "Senin, 14 Desember 2026"
+formatTanggal(date, { singkat: true, jam: true });     // "14 Des 2026 09.05"
+parseTanggal("17 Agustus 1945");                       // Date
+waktuRelatif(threeDaysAgo);                            // "3 hari yang lalu"
+```
+
+### Hari kerja
+
+```ts
+isHariKerja(new Date(2026, 11, 25));            // false (Natal)
+tambahHariKerja(new Date(2026, 11, 11), 1);     // Senin, 14 Des 2026
+hitungHariKerja(start, end, { libur: ["2026-12-24"] });
+```
+
+Fixed-date national holidays are built in (`LIBUR_TETAP`). Moving holidays (Idulfitri, Nyepi, Imlek, etc.) and *cuti bersama* change every year: pass them with `libur`.
+
+### Angka
+
+```ts
+formatAngka(1234567.891, 2); // "1.234.567,89"
+singkatAngka(1250000);       // "1,3 jt"
+singkatAngka(2500000000);    // "2,5 M"
+terbilang(12.5);             // "dua belas koma lima"
+```
+
+### Plat nomor
+
+```ts
+parsePlat("b1234xyz");
+// { plat: "B 1234 XYZ", kodeWilayah: "B", wilayah: "DKI Jakarta, Depok, Bekasi, Tangerang", nomor: "1234", seri: "XYZ" }
+isValidPlat("AB 1234 CD"); // true
+```
+
+### Teks & kode pos
+
+```ts
+judul("jalan raya di bawah jembatan"); // "Jalan Raya di Bawah Jembatan"
+slugify("Promo Akhir Tahun 2026!");    // "promo-akhir-tahun-2026"
+isValidKodePos("40115");               // true
+```
+
 ## API
 
 | Function | Returns |
@@ -87,14 +131,27 @@ isValidNpwp("3201011505900001"); // true (16-digit NIK-based NPWP)
 | `detectOperator(input)` | `Operator \| null` |
 | `formatNpwp(input)` | `string \| null` |
 | `isValidNpwp(input)` | `boolean` |
-| `PROVINSI` | province code → name map |
+| `formatTanggal(date, { hari?, singkat?, jam? })` | `string` |
+| `parseTanggal(input)` | `Date \| null` |
+| `waktuRelatif(date, now?)` | `string` |
+| `isHariKerja(date, { libur?, sabtuMasuk? })` | `boolean` |
+| `tambahHariKerja(date, n, options?)` | `Date` |
+| `hitungHariKerja(start, end, options?)` | `number` |
+| `formatAngka(value, decimals?)` | `string` |
+| `singkatAngka(value, decimals?)` | `string` |
+| `parsePlat(input)` | `PlatInfo \| null` |
+| `isValidPlat(input)` | `boolean` |
+| `isValidKodePos(input)` | `boolean` |
+| `judul(input)` / `slugify(input)` | `string` |
+| `PROVINSI`, `KODE_PLAT`, `LIBUR_TETAP` | lookup tables |
 
 ## Roadmap
 
+- [x] Working-day calculator
+- [x] Vehicle plate (plat nomor) parser
 - [ ] Full regional data (kabupaten/kota, kecamatan) as an optional sub-package
-- [ ] Postal code lookup
-- [ ] National holidays & working-day calculator
-- [ ] Vehicle plate (plat nomor) parser
+- [ ] Postal code lookup by region
+- [ ] Yearly holiday & cuti bersama data (from official SKB)
 
 Contributions welcome. Open an issue first for bigger changes.
 

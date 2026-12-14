@@ -35,7 +35,7 @@ test("terbilang", () => {
   for (const [n, w] of cases) assert.equal(terbilang(n), w, `terbilang(${n})`);
   assert.equal(terbilang(5000, { rupiah: true, capitalize: true }), "Lima ribu rupiah");
   assert.equal(terbilang(10n ** 15n), "satu kuadriliun");
-  assert.throws(() => terbilang(1.5));
+  assert.throws(() => terbilang(Number.MAX_SAFE_INTEGER + 2));
 });
 
 test("parseNik", () => {

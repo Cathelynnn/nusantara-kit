@@ -1,6 +1,6 @@
 {
   "name": "nusantara-kit",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Zero-dependency toolkit for Indonesian data: Rupiah formatting, terbilang, NIK parser, phone numbers, NPWP.",
   "type": "module",
   "main": "./dist/index.js",

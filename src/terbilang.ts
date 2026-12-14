@@ -38,6 +38,17 @@ export function terbilang(value: number | bigint, options: TerbilangOptions = {}
   let n: bigint;
   if (typeof value === "bigint") n = value;
   else {
+    if (Number.isFinite(value) && !Number.isInteger(value)) {
+      // Decimals: "dua belas koma lima"
+      const [intStr, decStr] = Math.abs(value).toString().split(".");
+      if (decStr === undefined || intStr.includes("e")) throw new TypeError("terbilang: unsupported number format");
+      const intWords = terbilang(Number(intStr));
+      const decWords = decStr.split("").map((d) => (d === "0" ? "nol" : SATUAN[Number(d)])).join(" ");
+      let words = `${value < 0 ? "minus " : ""}${intWords} koma ${decWords}`;
+      if (options.rupiah) words += " rupiah";
+      if (options.capitalize) words = words.charAt(0).toUpperCase() + words.slice(1);
+      return words;
+    }
     if (!Number.isSafeInteger(value)) throw new TypeError("terbilang: value must be a safe integer (use bigint for larger values)");
     n = BigInt(value);
   }
