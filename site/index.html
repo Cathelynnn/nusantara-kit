@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>nusantara-kit — Zero-dependency toolkit for Indonesian data</title>
+<meta name="description" content="Zero-dependency TypeScript toolkit for Indonesian data: Rupiah, terbilang, NIK, phone numbers, NPWP, dates, working days, vehicle plates.">
+<meta property="og:title" content="nusantara-kit">
+<meta property="og:description" content="Zero-dependency TypeScript toolkit for Indonesian data.">
+<meta property="og:url" content="https://cathelyneth.tech/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='16' fill='%23e5383b'/><rect y='16' width='32' height='16' fill='%23f5f3ee'/></svg>">
+<style>
+:root{
+  --bg:#0f1115;--bg2:#161922;--line:#262a36;--text:#ecebe6;--muted:#9a9ca6;
+  --red:#e5383b;--red2:#ff6b6b;--gold:#e9b949;--code:#1b1f2a;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.6}
+a{color:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.logo{font-weight:800;letter-spacing:-.02em;font-size:18px;display:flex;gap:10px;align-items:center;text-decoration:none}
+.flag{width:22px;height:14px;border-radius:2px;background:linear-gradient(var(--red) 50%,#f5f3ee 50%)}
+nav .links a{color:var(--muted);text-decoration:none;margin-left:18px;font-size:14px}
+nav .links a:hover{color:var(--text)}
+header{padding:64px 0 48px}
+.badge{display:inline-block;font-size:12px;color:var(--gold);border:1px solid #4a3d1c;background:#221d10;padding:4px 10px;border-radius:99px;margin-bottom:18px}
+h1{font-size:clamp(34px,7vw,60px);line-height:1.05;letter-spacing:-.035em;margin:0 0 18px}
+h1 em{font-style:normal;color:var(--red2)}
+.lead{font-size:clamp(16px,2.4vw,19px);color:var(--muted);max-width:640px;margin:0 0 8px}
+.lead-id{font-size:14px;color:#6f727c;margin:0 0 28px}
+.install{display:flex;align-items:center;gap:12px;background:var(--code);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-family:var(--mono);font-size:15px;max-width:420px}
+.install span{flex:1;color:var(--text)}
+.install span::before{content:"$ ";color:var(--muted)}
+button{font:inherit;cursor:pointer}
+.copy{background:none;border:1px solid var(--line);color:var(--muted);border-radius:6px;padding:4px 10px;font-size:12px;font-family:var(--sans)}
+.copy:hover{color:var(--text);border-color:#3a3f4e}
+.cta{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:600;font-size:14px;border:1px solid var(--line)}
+.btn.primary{background:var(--red);border-color:var(--red);color:#fff}
+.btn:hover{filter:brightness(1.1)}
+.stats{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:24px;margin-top:36px;color:var(--muted);font-size:14px}
+.stats b{display:block;color:var(--text);font-size:22px}@media (max-width:420px){.stats{gap:16px;font-size:12px}}
+section{padding:48px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(24px,4vw,32px);letter-spacing:-.02em;margin:0 0 8px}
+.sub{color:var(--muted);margin:0 0 28px}
+/* playground */
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;margin-bottom:-1px;scrollbar-width:none}
+.tab{background:none;border:1px solid transparent;border-bottom:none;color:var(--muted);padding:10px 14px;border-radius:8px 8px 0 0;white-space:nowrap;font-size:14px}
+.tab.on{background:var(--bg2);border-color:var(--line);color:var(--text)}
+.panel{background:var(--bg2);border:1px solid var(--line);border-radius:0 10px 10px 10px;padding:20px}
+.panel[hidden]{display:none}
+label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+input[type=text],input[type=date],input[type=number]{width:100%;background:var(--bg);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:12px;font-family:var(--mono);font-size:16px}
+input:focus{outline:2px solid var(--red);outline-offset:-1px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hint{font-size:12px;color:#6f727c;margin-top:6px}
+.out{margin-top:16px;background:var(--code);border:1px solid var(--line);border-radius:8px;padding:14px;font-family:var(--mono);font-size:14px;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+.out .k{color:#7aa2f7}.out .s{color:#9ece6a}.out .n{color:var(--gold)}.out .c{color:#5c6170}.out .bad{color:var(--red2)}
+/* features */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:18px}
+.card h3{margin:0 0 6px;font-size:16px}
+.card p{margin:0;color:var(--muted);font-size:14px}
+.card code{font-family:var(--mono);font-size:12px;color:var(--red2)}
+pre.code{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:18px;overflow-x:auto;font-family:var(--mono);font-size:13.5px;line-height:1.7;margin:0}
+.why{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+.why div{border-left:2px solid var(--red);padding-left:14px}
+.why h3{margin:0 0 4px;font-size:16px}.why p{margin:0;color:var(--muted);font-size:14px}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media (max-width:560px){.row{grid-template-columns:1fr} nav .links a.hide-sm{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="logo" href="#"><span class="flag"></span>nusantara-kit</a>
+    <div class="links">
+      <a class="hide-sm" href="#playground">Playground</a>
+      <a class="hide-sm" href="#features">Features</a>
+      <a href="https://github.com/Cathelynnn/nusantara-kit">GitHub</a>
+      <a href="https://www.npmjs.com/package/nusantara-kit">npm</a>
+    </div>
+  </nav>
+
+  <header>
+    <span class="badge">Open source · MIT · <span id="ver">v0.2.0</span></span>
+    <h1>Indonesian data,<br><em>handled properly.</em></h1>
+    <p class="lead">A zero-dependency TypeScript toolkit for Rupiah, <i>terbilang</i>, NIK, phone numbers, NPWP, dates, working days, vehicle plates and more.</p>
+    <p class="lead-id">🇮🇩 Toolkit tanpa dependensi untuk data Indonesia. Format Rupiah, terbilang, parser NIK, nomor HP, NPWP, tanggal, hari kerja, plat nomor.</p>
+    <div class="install"><span id="cmd">npm install nusantara-kit</span><button class="copy" id="copyBtn">Copy</button></div>
+    <div class="cta">
+      <a class="btn primary" href="#playground">Try it live ↓</a>
+      <a class="btn" href="https://github.com/Cathelynnn/nusantara-kit">★ Star on GitHub</a>
+    </div>
+    <div class="stats">
+      <div><b>0</b>dependencies</div>
+      <div><b>25+</b>functions</div>
+      <div><b>TS</b>fully typed</div>
+      <div><b>ESM</b>tree-shakeable</div>
+    </div>
+  </header>
+
+  <section id="playground">
+    <h2>Playground</h2>
+    <p class="sub">This page runs the real library in your browser. Type something.</p>
+    <div class="tabs" role="tablist">
+      <button class="tab on" data-t="rupiah">Rupiah &amp; terbilang</button>
+      <button class="tab" data-t="nik">NIK</button>
+      <button class="tab" data-t="hp">Nomor HP</button>
+      <button class="tab" data-t="plat">Plat nomor</button>
+      <button class="tab" data-t="tgl">Tanggal &amp; hari kerja</button>
+    </div>
+
+    <div class="panel" id="p-rupiah">
+      <label for="in-rp">Amount</label>
+      <input type="text" id="in-rp" value="1250000" inputmode="decimal">
+      <div class="hint">Try 1500000, 12.5, or "Rp 1.500.000,50"</div>
+      <div class="out" id="out-rp"></div>
+    </div>
+
+    <div class="panel" id="p-nik" hidden>
+      <label for="in-nik">NIK (16 digits)</label>
+      <input type="text" id="in-nik" value="3201015505900001" inputmode="numeric" maxlength="16">
+      <div class="hint">Sample NIK (fictional). Women have +40 added to the birth day.</div>
+      <div class="out" id="out-nik"></div>
+    </div>
+
+    <div class="panel" id="p-hp" hidden>
+      <label for="in-hp">Phone number</label>
+      <input type="text" id="in-hp" value="0812-3456-7890" inputmode="tel">
+      <div class="hint">Any format: 0812…, +62 812…, 62812…</div>
+      <div class="out" id="out-hp"></div>
+    </div>
+
+    <div class="panel" id="p-plat" hidden>
+      <label for="in-plat">Vehicle plate</label>
+      <input type="text" id="in-plat" value="b1234xyz">
+      <div class="hint">Try "AB 1234 CD", "D 1 A", "L 5678 ZZ"</div>
+      <div class="out" id="out-plat"></div>
+    </div>
+
+    <div class="panel" id="p-tgl" hidden>
+      <div class="row">
+        <div><label for="in-tgl">Date</label><input type="date" id="in-tgl" value="2026-12-25"></div>
+        <div><label for="in-n">Add working days</label><input type="number" id="in-n" value="3" min="-60" max="60"></div>
+      </div>
+      <div class="out" id="out-tgl"></div>
+    </div>
+  </section>
+
+  <section id="features">
+    <h2>What's inside</h2>
+    <p class="sub">Small, focused functions. Import only what you use.</p>
+    <div class="grid">
+      <div class="card"><h3>Rupiah</h3><p>Format and parse currency the Indonesian way.</p><code>formatRupiah · parseRupiah</code></div>
+      <div class="card"><h3>Terbilang</h3><p>Numbers to words, up to kuadriliun, with bigint and decimals.</p><code>terbilang</code></div>
+      <div class="card"><h3>NIK (KTP)</h3><p>Province, gender and birth date from a NIK, plus structural validation.</p><code>parseNik · isValidNik</code></div>
+      <div class="card"><h3>Nomor HP</h3><p>Normalize to E.164, pretty-print, detect the original operator.</p><code>normalizePhone · detectOperator</code></div>
+      <div class="card"><h3>NPWP</h3><p>Format and validate both 15-digit and 16-digit NIK-based NPWP.</p><code>formatNpwp · isValidNpwp</code></div>
+      <div class="card"><h3>Tanggal</h3><p>Indonesian date formatting, parsing and "3 hari yang lalu".</p><code>formatTanggal · waktuRelatif</code></div>
+      <div class="card"><h3>Hari kerja</h3><p>Working-day math with national holidays and custom <i>cuti bersama</i>.</p><code>tambahHariKerja · hitungHariKerja</code></div>
+      <div class="card"><h3>Plat nomor</h3><p>Parse vehicle plates and look up the registration region.</p><code>parsePlat · isValidPlat</code></div>
+      <div class="card"><h3>Teks &amp; angka</h3><p>Title case with Indonesian particles, slugs, "1,3 jt", postal codes.</p><code>judul · slugify · singkatAngka</code></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Quick start</h2>
+    <p class="sub">Works in Node 18+, Bun, Deno and the browser.</p>
+<pre class="code"><span style="color:#bb9af7">import</span> { formatRupiah, terbilang, parseNik } <span style="color:#bb9af7">from</span> <span style="color:#9ece6a">"nusantara-kit"</span>;
+
+formatRupiah(<span style="color:#e9b949">1500000</span>);      <span style="color:#5c6170">// "Rp1.500.000"</span>
+terbilang(<span style="color:#e9b949">1250000</span>);         <span style="color:#5c6170">// "satu juta dua ratus lima puluh ribu"</span>
+parseNik(<span style="color:#9ece6a">"3201015505900001"</span>).provinsi; <span style="color:#5c6170">// "Jawa Barat"</span></pre>
+  </section>
+
+  <section>
+    <h2>Why nusantara-kit</h2>
+    <div class="why" style="margin-top:20px">
+      <div><h3>Zero dependencies</h3><p>Nothing extra in your bundle, nothing to audit.</p></div>
+      <div><h3>Typed end to end</h3><p>Written in TypeScript with exported types for every result.</p></div>
+      <div><h3>Honest about limits</h3><p>Validators check structure, not registration. Operator detection is a hint, since numbers can be ported.</p></div>
+      <div><h3>Open to contributions</h3><p>Regional data, postal lookup and yearly holiday data are on the roadmap. PRs welcome.</p></div>
+    </div>
+  </section>
+
+  <footer>
+    <span>MIT License · made in Indonesia 🇮🇩</span>
+    <span><a href="https://github.com/Cathelynnn/nusantara-kit">GitHub</a> · <a href="https://github.com/Cathelynnn/nusantara-kit/issues">Issues</a> · <a href="https://www.npmjs.com/package/nusantara-kit">npm</a></span>
+  </footer>
+</div>
+
+<script type="module">
+import * as nk from "./lib/index.js";
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
+const val = (v) => v === null || v === undefined ? '<span class="bad">null</span>'
+  : typeof v === "number" ? `<span class="n">${Number.isNaN(v) ? "NaN" : v}</span>`
+  : typeof v === "boolean" ? `<span class="n">${v}</span>`
+  : `<span class="s">"${esc(v)}"</span>`;
+const line = (call, v) => `<span class="k">${esc(call)}</span>\n  → ${val(v)}`;
+const obj = (o) => o ? "{\n" + Object.entries(o).map(([k, v]) => `  ${k}: ${val(v)}`).join(",\n") + "\n}" : val(null);
+const safe = (fn) => { try { return fn(); } catch (e) { return `<span class="bad">${esc(e.message)}</span>`; } };
+
+function rp() {
+  const raw = $("in-rp").value.trim();
+  const n = /^[\d.]+$/.test(raw) && (raw.match(/\./g) || []).length <= 1 ? Number(raw) : nk.parseRupiah(raw);
+  $("out-rp").innerHTML = safe(() => {
+    if (!raw || Number.isNaN(n)) return '<span class="bad">Not a number</span>';
+    return [
+      line(`formatRupiah(${n})`, nk.formatRupiah(n)),
+      line(`terbilang(${n})`, nk.terbilang(n)),
+      Number.isInteger(n) ? line(`terbilang(${n}, { rupiah: true, capitalize: true })`, nk.terbilang(n, { rupiah: true, capitalize: true })) : "",
+      line(`singkatAngka(${n})`, nk.singkatAngka(n)),
+    ].filter(Boolean).join("\n\n");
+  });
+}
+function nik() {
+  const v = $("in-nik").value.trim();
+  $("out-nik").innerHTML = safe(() =>
+    `<span class="k">isValidNik("${esc(v)}")</span>\n  → ${val(nk.isValidNik(v))}\n\n<span class="k">parseNik("${esc(v)}")</span>\n${obj(nk.parseNik(v))}`);
+}
+function hp() {
+  const v = $("in-hp").value;
+  $("out-hp").innerHTML = safe(() => [
+    line(`normalizePhone("${v}")`, nk.normalizePhone(v)),
+    line(`formatPhone("${v}")`, nk.formatPhone(v)),
+    line(`detectOperator("${v}")`, nk.detectOperator(v)),
+    line(`isValidPhone("${v}")`, nk.isValidPhone(v)),
+  ].join("\n\n"));
+}
+function plat() {
+  const v = $("in-plat").value;
+  $("out-plat").innerHTML = safe(() =>
+    `${line(`isValidPlat("${v}")`, nk.isValidPlat(v))}\n\n<span class="k">parsePlat("${esc(v)}")</span>\n${obj(nk.parsePlat(v))}`);
+}
+function tgl() {
+  const s = $("in-tgl").value; const n = parseInt($("in-n").value, 10) || 0;
+  if (!s) { $("out-tgl").innerHTML = ""; return; }
+  const [y, m, d] = s.split("-").map(Number); const date = new Date(y, m - 1, d);
+  $("out-tgl").innerHTML = safe(() => {
+    const libur = nk.namaLiburTetap(date);
+    return [
+      line(`formatTanggal(date, { hari: true })`, nk.formatTanggal(date, { hari: true })),
+      line(`isHariKerja(date)`, nk.isHariKerja(date)) + (libur ? `  <span class="c">// ${esc(libur)}</span>` : ""),
+      line(`tambahHariKerja(date, ${n})`, nk.formatTanggal(nk.tambahHariKerja(date, n), { hari: true })),
+      line(`waktuRelatif(date)`, nk.waktuRelatif(date)),
+    ].join("\n\n");
+  });
+}
+const runners = { rp, nik, hp, plat, tgl };
+[["in-rp", rp], ["in-nik", nik], ["in-hp", hp], ["in-plat", plat], ["in-tgl", tgl], ["in-n", tgl]]
+  .forEach(([id, fn]) => $(id).addEventListener("input", fn));
+Object.values(runners).forEach((f) => f());
+
+document.querySelectorAll(".tab").forEach((t) => t.addEventListener("click", () => {
+  document.querySelectorAll(".tab").forEach((x) => x.classList.toggle("on", x === t));
+  document.querySelectorAll(".panel").forEach((p) => p.hidden = p.id !== "p-" + t.dataset.t);
+}));
+</script>
+<script>
+document.getElementById("copyBtn").addEventListener("click", async (e) => {
+  try { await navigator.clipboard.writeText(document.getElementById("cmd").textContent); e.target.textContent = "Copied!"; }
+  catch { e.target.textContent = "Select & copy"; }
+  setTimeout(() => e.target.textContent = "Copy", 1500);
+});
+</script>
+</body>
+</html>

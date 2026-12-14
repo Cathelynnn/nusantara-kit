@@ -39,7 +39,7 @@
     "url": "git+https://github.com/Cathelynnn/nusantara-kit.git"
   },
   "bugs": "https://github.com/Cathelynnn/nusantara-kit/issues",
-  "homepage": "https://github.com/Cathelynnn/nusantara-kit#readme",
+  "homepage": "https://cathelyneth.tech",
   "engines": {
     "node": ">=18"
   },
