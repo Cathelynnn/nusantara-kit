@@ -3,269 +3,263 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>nusantara-kit — Zero-dependency toolkit for Indonesian data</title>
-<meta name="description" content="Zero-dependency TypeScript toolkit for Indonesian data: Rupiah, terbilang, NIK, phone numbers, NPWP, dates, working days, vehicle plates.">
+<title>nusantara-kit: Indonesian data utilities for TypeScript</title>
+<meta name="description" content="Zero-dependency TypeScript utilities for Indonesian data: Rupiah, terbilang, NIK, phone numbers, NPWP, dates, working days and vehicle plates.">
 <meta property="og:title" content="nusantara-kit">
-<meta property="og:description" content="Zero-dependency TypeScript toolkit for Indonesian data.">
+<meta property="og:description" content="Zero-dependency TypeScript utilities for Indonesian data.">
 <meta property="og:url" content="https://cathelyneth.tech/">
-<meta name="theme-color" content="#f6efe3">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><g transform='translate(16 16)'><g fill='%23fff8ec' stroke='%23b5532c' stroke-width='1'><ellipse rx='5' ry='9' cy='-7'/><ellipse rx='5' ry='9' cy='-7' transform='rotate(72)'/><ellipse rx='5' ry='9' cy='-7' transform='rotate(144)'/><ellipse rx='5' ry='9' cy='-7' transform='rotate(216)'/><ellipse rx='5' ry='9' cy='-7' transform='rotate(288)'/></g><circle r='3.5' fill='%23e9a92c'/></g></svg>">
+<meta name="theme-color" content="#eef3ec">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-16 -16 32 32'><g fill='%2312382b'><ellipse rx='5' ry='9' cy='-7'/><ellipse rx='5' ry='9' cy='-7' transform='rotate(72)'/><ellipse rx='5' ry='9' cy='-7' transform='rotate(144)'/><ellipse rx='5' ry='9' cy='-7' transform='rotate(216)'/><ellipse rx='5' ry='9' cy='-7' transform='rotate(288)'/></g><circle r='4' fill='%23f2c14e'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --paras:#f6efe3;--paras2:#efe4d1;--card:#fffaf1;--stone:#2b2620;--stone2:#4a4238;--muted:#7a6f61;
-  --tera:#b5532c;--tera2:#d06a3e;--prada:#c9982a;--prada2:#e9b949;--jungle:#2f5d50;--sea:#1f6f78;
-  --line:#e0d3bd;--code:#2b2620;
-  --serif:"Fraunces",Georgia,serif;--sans:"Plus Jakarta Sans",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;
+  --mist:#eef3ec;--paddy:#dfe9d8;--sawah:#12382b;--moss:#4d6b5d;--ocean:#0e6e83;--kamboja:#f2c14e;--white:#fbfcf9;
+  --display:"Bricolage Grotesque",system-ui,sans-serif;--body:"Instrument Sans",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--paras);color:var(--stone);font-family:var(--sans);line-height:1.65;
-  background-image:radial-gradient(circle at 1px 1px,rgba(122,111,97,.13) 1px,transparent 0);background-size:22px 22px}
-a{color:inherit}
-.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
-.poleng{height:14px;background:repeating-conic-gradient(var(--stone) 0 25%,#f3ede2 0 50%) 0 0/14px 14px}
-.prada-line{height:4px;background:linear-gradient(90deg,var(--prada),var(--prada2),var(--prada))}
-nav{display:flex;justify-content:space-between;align-items:center;padding:16px 0}
-.logo{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-weight:700;font-size:20px;text-decoration:none;letter-spacing:-.01em}
-.logo svg{width:30px;height:30px}
-nav .links a{text-decoration:none;color:var(--stone2);margin-left:18px;font-size:14px;font-weight:500}
-nav .links a:hover{color:var(--tera)}
-/* hero */
-.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center;padding:40px 0 56px}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--tera)}
-.eyebrow::before{content:"";width:28px;height:2px;background:var(--tera)}
-h1{font-family:var(--serif);font-weight:700;font-size:clamp(38px,7vw,64px);line-height:1.02;letter-spacing:-.03em;margin:14px 0 18px}
-h1 em{font-style:italic;color:var(--tera)}
-.lead{font-size:clamp(16px,2.3vw,18px);color:var(--stone2);margin:0 0 10px;max-width:560px}
-.lead-id{font-size:14px;color:var(--muted);margin:0 0 26px;font-style:italic}
-.install{display:flex;align-items:center;gap:12px;background:var(--stone);color:#f3ede2;border-radius:12px;padding:12px 14px;font-family:var(--mono);font-size:14.5px;max-width:420px;box-shadow:0 6px 0 var(--prada)}
-.install span{flex:1}.install span::before{content:"$ ";color:var(--prada2)}
+body{margin:0;background:var(--mist);color:var(--sawah);font-family:var(--body);font-size:17px;line-height:1.55}
+a{color:var(--ocean);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--ocean);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
 button{font:inherit;cursor:pointer}
-.copy{background:transparent;border:1px solid #5a5146;color:#d9cfbf;border-radius:7px;padding:4px 10px;font-size:12px;font-family:var(--sans)}
-.copy:hover{border-color:var(--prada2);color:#fff}
-.cta{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:99px;text-decoration:none;font-weight:700;font-size:14px;border:2px solid var(--stone);transition:transform .15s}
-.btn:hover{transform:translateY(-2px)}
-.btn.primary{background:var(--tera);border-color:var(--tera);color:#fff}
-.gate{width:100%;max-width:420px;justify-self:center;filter:drop-shadow(0 18px 24px rgba(43,38,32,.18))}
-.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-size:13px;color:var(--muted)}
-.stat b{color:var(--stone);font-family:var(--serif);font-size:18px;margin-right:4px}
-/* sections */
-section{padding:56px 0}
-.sec-head{text-align:center;margin-bottom:30px}
-.ornament{display:block;margin:0 auto 10px;width:120px;height:18px}
-h2{font-family:var(--serif);font-weight:700;font-size:clamp(28px,4.5vw,40px);letter-spacing:-.02em;margin:0 0 6px}
-.sub{color:var(--muted);margin:0}
-/* playground */
-.pg{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 20px 40px -24px rgba(43,38,32,.35)}
-.tabs{display:flex;gap:4px;overflow-x:auto;padding:10px;background:var(--paras2);scrollbar-width:none}
-.tab{background:none;border:0;color:var(--stone2);padding:9px 14px;border-radius:99px;white-space:nowrap;font-size:14px;font-weight:500}
-.tab.on{background:var(--stone);color:#f3ede2}
-.panel{padding:22px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0;position:relative;z-index:2}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:20px;color:var(--sawah);text-decoration:none;font-variation-settings:"wdth" 90}
+.logo svg{width:28px;height:28px}
+nav ul{display:flex;gap:24px;list-style:none;margin:0;padding:0}
+nav ul a{color:var(--sawah);text-decoration:none;font-weight:500;font-size:15px}
+nav ul a:hover{color:var(--ocean)}
+.hero{position:relative;overflow:hidden;padding:24px 0 0}
+.terraces{display:block;width:100%;height:300px;margin-top:40px;pointer-events:none}
+.terraces path{fill:none;stroke:var(--sawah);stroke-linecap:round}
+.hero .wrap{position:relative;z-index:1}
+.amount{display:flex;align-items:baseline;gap:10px;margin:48px 0 8px;max-width:520px;border-bottom:3px solid var(--sawah);padding-bottom:6px;cursor:text}
+.amount span{font-family:var(--display);font-size:clamp(28px,5vw,40px);font-weight:500;color:var(--moss)}
+.amount input{flex:1;min-width:0;border:0;background:transparent;font-family:var(--display);font-size:clamp(28px,5vw,40px);font-weight:700;color:var(--sawah);padding:0;font-variant-numeric:tabular-nums}
+.amount input:focus{outline:none}
+.amount:focus-within{border-color:var(--ocean)}
+.amount-hint{font-size:14px;color:var(--moss);margin:0 0 28px}
+h1.words{font-family:var(--display);font-weight:800;font-variation-settings:"wdth" 78;letter-spacing:-.02em;line-height:.92;margin:0;max-width:1000px;font-size:var(--fs,clamp(48px,10vw,120px));min-height:1.9em;text-wrap:balance}
+h1.words mark{background:linear-gradient(transparent 62%,var(--kamboja) 62%);color:inherit;padding:0 .04em}
+.call{font-family:var(--mono);font-size:14px;color:var(--moss);margin:22px 0 40px;overflow-wrap:anywhere}
+.call b{color:var(--ocean);font-weight:500}
+.pitch{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:end;max-width:1000px}
+.pitch p{margin:0;font-size:clamp(18px,2.2vw,21px);max-width:34ch}
+.install{display:flex;align-items:center;gap:6px;background:var(--sawah);color:var(--white);border-radius:14px;padding:8px 8px 8px 18px;font-family:var(--mono);font-size:15px}
+.install code{white-space:nowrap}
+.install button{background:var(--kamboja);color:var(--sawah);border:0;border-radius:9px;padding:9px 14px;font-weight:600;font-size:14px;font-family:var(--body);margin-left:10px;min-height:40px}
+section{padding:88px 0}
+#toolkit{padding-top:56px}
+h2{font-family:var(--display);font-weight:700;font-variation-settings:"wdth" 85;font-size:clamp(32px,5vw,52px);letter-spacing:-.02em;line-height:1;margin:0 0 14px}
+.intro{color:var(--moss);max-width:52ch;margin:0 0 40px}
+.tools{list-style:none;margin:0;padding:0;border-top:2px solid var(--sawah)}
+.tools li{display:grid;grid-template-columns:200px minmax(0,1fr) minmax(0,1.2fr);gap:24px;padding:22px 0;border-bottom:1px solid #c7d6c3;align-items:baseline}
+.tools h3{font-family:var(--display);font-weight:700;font-size:22px;margin:0;font-variation-settings:"wdth" 90}
+.tools p{margin:0;color:var(--moss);font-size:15.5px}
+.tools code{font-family:var(--mono);font-size:13.5px;color:var(--sawah);overflow-wrap:anywhere}
+.tools code i{font-style:normal;color:var(--ocean)}
+.pg{background:var(--white);border-radius:28px;padding:10px;box-shadow:0 1px 0 #c7d6c3}
+.tabs{display:flex;gap:4px;overflow-x:auto;padding:4px;scrollbar-width:none}
+.tab{background:transparent;border:0;color:var(--moss);padding:10px 16px;border-radius:14px;white-space:nowrap;font-size:15px;font-weight:500;min-height:44px}
+.tab:hover{color:var(--sawah)}
+.tab.on{background:var(--paddy);color:var(--sawah);font-weight:600}
+.panel{padding:20px 18px 18px}
 .panel[hidden]{display:none}
-label{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
-input[type=text],input[type=date],input[type=number]{width:100%;background:#fff;border:2px solid var(--line);color:var(--stone);border-radius:12px;padding:12px 14px;font-family:var(--mono);font-size:16px}
-input:focus{outline:none;border-color:var(--tera)}
+label.l{display:block;font-size:14px;font-weight:600;margin-bottom:8px}
+input.f{width:100%;background:var(--mist);border:2px solid transparent;color:var(--sawah);border-radius:14px;padding:13px 16px;font-family:var(--mono);font-size:16px}
+input.f:focus{outline:none;border-color:var(--ocean)}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.hint{font-size:13px;color:var(--muted);margin-top:8px}
-.out{margin-top:16px;background:var(--code);color:#efe6d6;border-radius:14px;padding:16px;font-family:var(--mono);font-size:13.5px;overflow-x:auto;white-space:pre-wrap;word-break:break-word;border-left:5px solid var(--prada)}
-.out .k{color:#f0b37e}.out .s{color:#b9d98b}.out .n{color:var(--prada2)}.out .c{color:#9c8f7c}.out .bad{color:#ff8a6b}
-/* features */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;position:relative;overflow:hidden}
-.card::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:var(--c,var(--tera))}
-.card:nth-child(4n+2){--c:var(--jungle)}.card:nth-child(4n+3){--c:var(--prada)}.card:nth-child(4n+4){--c:var(--sea)}
-.card h3{font-family:var(--serif);margin:4px 0 6px;font-size:19px}
-.card p{margin:0 0 10px;color:var(--stone2);font-size:14px}
-.card code{font-family:var(--mono);font-size:12px;color:var(--tera);background:var(--paras);padding:2px 6px;border-radius:5px}
-pre.code{background:var(--code);color:#efe6d6;border-radius:16px;padding:20px;overflow-x:auto;font-family:var(--mono);font-size:13.5px;line-height:1.75;margin:0;border-top:5px solid var(--tera)}
-.why{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px}
-.why div{text-align:center;padding:0 8px}
-.why svg{width:44px;height:44px;margin-bottom:6px}
-.why h3{font-family:var(--serif);margin:0 0 4px;font-size:19px}.why p{margin:0;color:var(--stone2);font-size:14px}
-footer{background:var(--stone);color:#d9cfbf;margin-top:40px}
-footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:26px 20px 34px;font-size:13px}
-footer a{color:#f3ede2}
-@media (max-width:760px){.hero{grid-template-columns:1fr;padding-top:16px}.gate{max-width:300px;order:-1}.row{grid-template-columns:1fr}nav .links a.hide-sm{display:none}}
+.hint{font-size:14px;color:var(--moss);margin-top:8px}
+.out{margin-top:16px;background:var(--sawah);color:#e8efe4;border-radius:18px;padding:18px 20px;font-family:var(--mono);font-size:13.5px;line-height:1.75;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+.out .k{color:#9fd3dd}.out .s{color:var(--kamboja)}.out .n{color:#ffb4a2}.out .c{color:#86a796}.out .bad{color:#ffb4a2}
+.start{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px;align-items:start}
+pre.code{background:var(--white);border-radius:20px;padding:22px;overflow-x:auto;font-family:var(--mono);font-size:14px;line-height:1.8;margin:0;color:var(--sawah)}
+pre.code .kw{color:var(--ocean)}pre.code .st{color:#8a5a00}pre.code .cm{color:#6f8a7c}
+.start ul{margin:0;padding-left:20px;color:var(--moss)}
+.start li{margin-bottom:8px}
+footer{background:var(--sawah);color:#c9d8cf;padding:56px 0 44px;font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:end}
+footer strong{display:block;font-family:var(--display);font-size:32px;color:var(--white);font-variation-settings:"wdth" 85;margin-bottom:6px}
+footer a{color:var(--kamboja);margin-right:16px}
+@media (max-width:820px){
+  .tools li{grid-template-columns:1fr;gap:6px}
+  .pitch,.start{grid-template-columns:1fr}
+  .install{justify-self:start;max-width:100%}
+  nav ul .hide-sm{display:none}
+  .row{grid-template-columns:1fr}
+  .terraces{height:180px;margin-top:24px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<div class="poleng"></div><div class="prada-line"></div>
-<div class="wrap">
-  <nav>
-    <a class="logo" href="#"><svg viewBox="-16 -16 32 32" aria-hidden="true"><g fill="#fff8ec" stroke="#b5532c" stroke-width="1.2"><ellipse rx="5" ry="8.5" cy="-7"/><ellipse rx="5" ry="8.5" cy="-7" transform="rotate(72)"/><ellipse rx="5" ry="8.5" cy="-7" transform="rotate(144)"/><ellipse rx="5" ry="8.5" cy="-7" transform="rotate(216)"/><ellipse rx="5" ry="8.5" cy="-7" transform="rotate(288)"/></g><circle r="3.5" fill="#e9a92c"/></svg>nusantara-kit</a>
-    <div class="links">
-      <a class="hide-sm" href="#playground">Playground</a>
-      <a class="hide-sm" href="#features">Features</a>
-      <a href="https://github.com/Cathelynnn/nusantara-kit">GitHub</a>
-      <a href="https://www.npmjs.com/package/nusantara-kit">npm</a>
+<div class="hero">
+  <div class="wrap">
+    <nav>
+      <a class="logo" href="#"><svg viewBox="-16 -16 32 32" aria-hidden="true"><g fill="#12382b"><ellipse rx="5" ry="8.5" cy="-7"/><ellipse rx="5" ry="8.5" cy="-7" transform="rotate(72)"/><ellipse rx="5" ry="8.5" cy="-7" transform="rotate(144)"/><ellipse rx="5" ry="8.5" cy="-7" transform="rotate(216)"/><ellipse rx="5" ry="8.5" cy="-7" transform="rotate(288)"/></g><circle r="4" fill="#f2c14e"/></svg>nusantara-kit</a>
+      <ul>
+        <li class="hide-sm"><a href="#toolkit">Toolkit</a></li>
+        <li class="hide-sm"><a href="#playground">Playground</a></li>
+        <li><a href="https://github.com/Cathelynnn/nusantara-kit">GitHub</a></li>
+      </ul>
+    </nav>
+    <label class="amount" for="hero-in"><span>Rp</span><input id="hero-in" type="text" inputmode="numeric" value="1.250.000" autocomplete="off" aria-describedby="hero-hint"></label>
+    <p class="amount-hint" id="hero-hint">Type any amount. The headline is written by the library.</p>
+    <h1 class="words" id="hero-words" aria-live="polite">satu juta dua ratus lima puluh ribu rupiah</h1>
+    <p class="call" id="hero-call"><b>terbilang</b>(1250000, { rupiah: true })</p>
+    <div class="pitch">
+      <p>Small, typed utilities for the data every Indonesian app handles: Rupiah, NIK, nomor HP, NPWP, tanggal and plat nomor. No dependencies.</p>
+      <div class="install"><code>npm install nusantara-kit</code><button id="copyBtn" type="button">Copy</button></div>
     </div>
-  </nav>
-
-  <div class="hero">
-    <div>
-      <span class="eyebrow">Open source · MIT · v0.2.0</span>
-      <h1>Indonesian data, <em>handled with care.</em></h1>
-      <p class="lead">A zero-dependency TypeScript toolkit for Rupiah, <i>terbilang</i>, NIK, phone numbers, NPWP, dates, working days, vehicle plates and more.</p>
-      <p class="lead-id">Toolkit tanpa dependensi untuk data Indonesia, dari Sabang sampai Merauke.</p>
-      <div class="install"><span id="cmd">npm install nusantara-kit</span><button class="copy" id="copyBtn">Copy</button></div>
-      <div class="cta">
-        <a class="btn primary" href="#playground">Coba langsung ↓</a>
-        <a class="btn" href="https://github.com/Cathelynnn/nusantara-kit">★ Star on GitHub</a>
-      </div>
-      <div class="stats">
-        <span class="stat"><b>0</b>dependencies</span>
-        <span class="stat"><b>25+</b>functions</span>
-        <span class="stat"><b>TS</b>fully typed</span>
-      </div>
-    </div>
-
-    <svg class="gate" viewBox="0 0 360 340" role="img" aria-label="Balinese split gate at sunset">
-      <defs>
-        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6c77a"/><stop offset=".6" stop-color="#e98a4f"/><stop offset="1" stop-color="#c8603a"/></linearGradient>
-        <linearGradient id="stone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4238"/><stop offset="1" stop-color="#2b2620"/></linearGradient>
-        <clipPath id="arch"><rect x="10" y="10" width="340" height="320" rx="170"/></clipPath>
-        <g id="half">
-          <path d="M28 290 H152 V62 L146 46 L140 30 L134 46 L128 62 H122 V84 H110 V108 H98 V134 H86 V162 H74 V192 H62 V224 H48 V256 H36 V290 Z" fill="url(#stone)"/>
-          <g stroke="#c9982a" stroke-width="2" opacity=".85"><path d="M122 84 H152 M110 108 H152 M98 134 H152 M86 162 H152 M74 192 H152 M62 224 H152 M48 256 H152"/></g>
-          <g fill="#c9982a"><circle cx="140" cy="28" r="3"/><rect x="128" y="62" width="24" height="4"/></g>
-        </g>
-      </defs>
-      <g clip-path="url(#arch)">
-        <rect width="360" height="340" fill="url(#sky)"/>
-        <circle cx="180" cy="200" r="62" fill="#fbe3a6" opacity=".95"/>
-        <path d="M0 240 Q60 220 120 236 T240 232 T360 238 V340 H0 Z" fill="#2f5d50" opacity=".55"/>
-        <use href="#half"/>
-        <use href="#half" transform="translate(360 0) scale(-1 1)"/>
-        <g fill="#3a332b"><rect x="152" y="270" width="56" height="7"/><rect x="146" y="277" width="68" height="7"/><rect x="140" y="284" width="80" height="8"/></g>
-        <rect x="0" y="290" width="360" height="50" fill="#2b2620"/>
-        <rect x="0" y="290" width="360" height="10" fill="url(#pol)"/>
-      </g>
-      <defs><pattern id="pol" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#f3ede2"/><rect width="5" height="5" fill="#2b2620"/><rect x="5" y="5" width="5" height="5" fill="#2b2620"/></pattern></defs>
-      <rect x="10" y="10" width="340" height="320" rx="170" fill="none" stroke="#c9982a" stroke-width="4"/>
-      <g transform="translate(300 300) rotate(12)">
-        <g fill="#fffaf1" stroke="#d9c7a6" stroke-width="1.5"><ellipse rx="11" ry="19" cy="-15"/><ellipse rx="11" ry="19" cy="-15" transform="rotate(72)"/><ellipse rx="11" ry="19" cy="-15" transform="rotate(144)"/><ellipse rx="11" ry="19" cy="-15" transform="rotate(216)"/><ellipse rx="11" ry="19" cy="-15" transform="rotate(288)"/></g>
-        <circle r="7" fill="#e9a92c"/>
-      </g>
-      <g transform="translate(58 310) rotate(-20) scale(.7)">
-        <g fill="#fffaf1" stroke="#d9c7a6" stroke-width="1.5"><ellipse rx="11" ry="19" cy="-15"/><ellipse rx="11" ry="19" cy="-15" transform="rotate(72)"/><ellipse rx="11" ry="19" cy="-15" transform="rotate(144)"/><ellipse rx="11" ry="19" cy="-15" transform="rotate(216)"/><ellipse rx="11" ry="19" cy="-15" transform="rotate(288)"/></g>
-        <circle r="7" fill="#e9a92c"/>
-      </g>
-    </svg>
   </div>
+  <svg class="terraces" id="terraces" viewBox="0 0 1440 340" preserveAspectRatio="none" aria-hidden="true"></svg>
 </div>
 
-<div class="poleng"></div>
+<main class="wrap">
+  <section id="toolkit">
+    <h2>What's in the kit</h2>
+    <p class="intro">Each function does one job and ships with its types. Import only what you need; the rest is tree-shaken away.</p>
+    <ul class="tools">
+      <li><h3>Rupiah</h3><p>Format and parse currency with Indonesian separators.</p><code><i>formatRupiah</i>(1500000) → "Rp1.500.000"</code></li>
+      <li><h3>Terbilang</h3><p>Numbers to words, up to kuadriliun, with decimals and bigint.</p><code><i>terbilang</i>(12.5) → "dua belas koma lima"</code></li>
+      <li><h3>NIK</h3><p>Read province, gender and birth date from a KTP number.</p><code><i>parseNik</i>("5171015505900001").provinsi → "Bali"</code></li>
+      <li><h3>Nomor HP</h3><p>Normalise any format to E.164 and print it back nicely.</p><code><i>normalizePhone</i>("0812-3456-7890") → "+6281234567890"</code></li>
+      <li><h3>NPWP</h3><p>Format and check both 15-digit and NIK-based 16-digit numbers.</p><code><i>formatNpwp</i>("012345678901000") → "01.234.567.8-901.000"</code></li>
+      <li><h3>Hari kerja</h3><p>Add or count working days, skipping national holidays and your cuti bersama.</p><code><i>isHariKerja</i>(new Date(2026, 11, 25)) → false</code></li>
+      <li><h3>Plat nomor</h3><p>Split a vehicle plate and find where it was registered.</p><code><i>parsePlat</i>("DK 1234 AB").wilayah → "Bali"</code></li>
+    </ul>
+  </section>
 
-<div class="wrap">
   <section id="playground">
-    <div class="sec-head">
-      <svg class="ornament" viewBox="0 0 120 18"><path d="M0 9 H44 M76 9 H120" stroke="#c9982a" stroke-width="2"/><path d="M60 1 L68 9 L60 17 L52 9 Z" fill="#b5532c"/><circle cx="46" cy="9" r="3" fill="#c9982a"/><circle cx="74" cy="9" r="3" fill="#c9982a"/></svg>
-      <h2>Playground</h2>
-      <p class="sub">The real library, running in your browser. Ketik sesuatu.</p>
-    </div>
+    <h2>Try it with your own data</h2>
+    <p class="intro">Everything below runs the published library in your browser. Nothing is sent anywhere.</p>
     <div class="pg">
       <div class="tabs" role="tablist">
-        <button class="tab on" data-t="rupiah">Rupiah &amp; terbilang</button>
+        <button class="tab on" data-t="rupiah">Rupiah</button>
         <button class="tab" data-t="nik">NIK</button>
         <button class="tab" data-t="hp">Nomor HP</button>
         <button class="tab" data-t="plat">Plat nomor</button>
-        <button class="tab" data-t="tgl">Tanggal &amp; hari kerja</button>
+        <button class="tab" data-t="tgl">Hari kerja</button>
       </div>
       <div class="panel" id="p-rupiah">
-        <label for="in-rp">Amount</label>
-        <input type="text" id="in-rp" value="1250000" inputmode="decimal">
-        <div class="hint">Try 1500000, 12.5, or "Rp 1.500.000,50"</div>
+        <label class="l" for="in-rp">Amount</label>
+        <input class="f" type="text" id="in-rp" value="1250000" inputmode="decimal">
+        <div class="hint">Try 1500000, 12.5 or "Rp 1.500.000,50"</div>
         <div class="out" id="out-rp"></div>
       </div>
       <div class="panel" id="p-nik" hidden>
-        <label for="in-nik">NIK (16 digits)</label>
-        <input type="text" id="in-nik" value="5171015505900001" inputmode="numeric" maxlength="16">
-        <div class="hint">Sample NIK from Denpasar (fictional). Women have +40 added to the birth day.</div>
+        <label class="l" for="in-nik">NIK, 16 digits</label>
+        <input class="f" type="text" id="in-nik" value="5171015505900001" inputmode="numeric" maxlength="16">
+        <div class="hint">A made-up NIK from Denpasar. For women, 40 is added to the birth day.</div>
         <div class="out" id="out-nik"></div>
       </div>
       <div class="panel" id="p-hp" hidden>
-        <label for="in-hp">Phone number</label>
-        <input type="text" id="in-hp" value="0812-3456-7890" inputmode="tel">
-        <div class="hint">Any format: 0812…, +62 812…, 62812…</div>
+        <label class="l" for="in-hp">Phone number</label>
+        <input class="f" type="text" id="in-hp" value="0812-3456-7890" inputmode="tel">
+        <div class="hint">Any format works: 0812…, +62 812…, 62812…</div>
         <div class="out" id="out-hp"></div>
       </div>
       <div class="panel" id="p-plat" hidden>
-        <label for="in-plat">Vehicle plate</label>
-        <input type="text" id="in-plat" value="dk1234ab">
-        <div class="hint">Try "B 1234 XYZ", "AB 1234 CD", "L 5678 ZZ"</div>
+        <label class="l" for="in-plat">Vehicle plate</label>
+        <input class="f" type="text" id="in-plat" value="dk1234ab">
+        <div class="hint">Try "B 1234 XYZ", "AB 1234 CD" or "L 5678 ZZ"</div>
         <div class="out" id="out-plat"></div>
       </div>
       <div class="panel" id="p-tgl" hidden>
         <div class="row">
-          <div><label for="in-tgl">Date</label><input type="date" id="in-tgl" value="2026-12-25"></div>
-          <div><label for="in-n">Add working days</label><input type="number" id="in-n" value="3" min="-60" max="60"></div>
+          <div><label class="l" for="in-tgl">Date</label><input class="f" type="date" id="in-tgl" value="2026-12-25"></div>
+          <div><label class="l" for="in-n">Working days to add</label><input class="f" type="number" id="in-n" value="3" min="-60" max="60"></div>
         </div>
         <div class="out" id="out-tgl"></div>
       </div>
     </div>
   </section>
 
-  <section id="features">
-    <div class="sec-head">
-      <svg class="ornament" viewBox="0 0 120 18"><path d="M0 9 H44 M76 9 H120" stroke="#c9982a" stroke-width="2"/><path d="M60 1 L68 9 L60 17 L52 9 Z" fill="#b5532c"/><circle cx="46" cy="9" r="3" fill="#c9982a"/><circle cx="74" cy="9" r="3" fill="#c9982a"/></svg>
-      <h2>What's inside</h2>
-      <p class="sub">Small, focused functions. Import only what you use.</p>
-    </div>
-    <div class="grid">
-      <div class="card"><h3>Rupiah</h3><p>Format and parse currency the Indonesian way.</p><code>formatRupiah</code></div>
-      <div class="card"><h3>Terbilang</h3><p>Numbers to words, up to kuadriliun, with bigint and decimals.</p><code>terbilang</code></div>
-      <div class="card"><h3>NIK (KTP)</h3><p>Province, gender and birth date from a NIK, plus validation.</p><code>parseNik</code></div>
-      <div class="card"><h3>Nomor HP</h3><p>Normalize to E.164, pretty-print, detect the original operator.</p><code>normalizePhone</code></div>
-      <div class="card"><h3>NPWP</h3><p>Format and validate 15-digit and NIK-based 16-digit NPWP.</p><code>formatNpwp</code></div>
-      <div class="card"><h3>Tanggal</h3><p>Indonesian dates, parsing, and "3 hari yang lalu".</p><code>formatTanggal</code></div>
-      <div class="card"><h3>Hari kerja</h3><p>Working-day math with national holidays and <i>cuti bersama</i>.</p><code>tambahHariKerja</code></div>
-      <div class="card"><h3>Plat nomor</h3><p>Parse plates and look up the region, from B to DK.</p><code>parsePlat</code></div>
-    </div>
-  </section>
-
   <section>
-    <div class="sec-head">
-      <svg class="ornament" viewBox="0 0 120 18"><path d="M0 9 H44 M76 9 H120" stroke="#c9982a" stroke-width="2"/><path d="M60 1 L68 9 L60 17 L52 9 Z" fill="#b5532c"/><circle cx="46" cy="9" r="3" fill="#c9982a"/><circle cx="74" cy="9" r="3" fill="#c9982a"/></svg>
-      <h2>Quick start</h2>
-      <p class="sub">Works in Node 18+, Bun, Deno and the browser.</p>
+    <div class="start">
+      <div>
+        <h2>Start in a minute</h2>
+        <ul>
+          <li>Runs on Node 18+, Bun, Deno and in the browser.</li>
+          <li>ES modules with full TypeScript types.</li>
+          <li>Validators check structure only. They can't tell whether a NIK or NPWP is actually registered.</li>
+        </ul>
+      </div>
+<pre class="code"><span class="kw">import</span> { formatRupiah, terbilang, parsePlat } <span class="kw">from</span> <span class="st">"nusantara-kit"</span>;
+
+formatRupiah(1500000);
+<span class="cm">// "Rp1.500.000"</span>
+
+terbilang(1250000, { rupiah: true });
+<span class="cm">// "satu juta dua ratus lima puluh ribu rupiah"</span>
+
+parsePlat(<span class="st">"DK 1234 AB"</span>).wilayah;
+<span class="cm">// "Bali"</span></pre>
     </div>
-<pre class="code"><span style="color:#f0b37e">import</span> { formatRupiah, terbilang, parsePlat } <span style="color:#f0b37e">from</span> <span style="color:#b9d98b">"nusantara-kit"</span>;
-
-formatRupiah(<span style="color:#e9b949">1500000</span>);   <span style="color:#9c8f7c">// "Rp1.500.000"</span>
-terbilang(<span style="color:#e9b949">1250000</span>);      <span style="color:#9c8f7c">// "satu juta dua ratus lima puluh ribu"</span>
-parsePlat(<span style="color:#b9d98b">"DK 1234 AB"</span>).wilayah; <span style="color:#9c8f7c">// "Bali"</span></pre>
   </section>
+</main>
 
-  <section>
-    <div class="why">
-      <div><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#b5532c"/><path d="M14 22 L20 28 L31 16" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg><h3>Zero dependencies</h3><p>Nothing extra in your bundle, nothing to audit.</p></div>
-      <div><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#2f5d50"/><text x="22" y="28" text-anchor="middle" font-family="monospace" font-weight="700" font-size="15" fill="#fff">TS</text></svg><h3>Typed end to end</h3><p>Exported types for every result.</p></div>
-      <div><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#c9982a"/><path d="M22 12 V24 M22 30 V31" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg><h3>Honest about limits</h3><p>Validators check structure, not registration.</p></div>
-      <div><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#1f6f78"/><path d="M22 14 V30 M14 22 H30" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg><h3>Open to contributors</h3><p>Regional data and yearly holidays are next. PRs welcome.</p></div>
-    </div>
-  </section>
-</div>
-
-<div class="poleng"></div>
-<footer><div class="wrap">
-  <span>MIT License · dibuat dengan 🌺 di Indonesia</span>
-  <span><a href="https://github.com/Cathelynnn/nusantara-kit">GitHub</a> · <a href="https://github.com/Cathelynnn/nusantara-kit/issues">Issues</a> · <a href="https://www.npmjs.com/package/nusantara-kit">npm</a></span>
-</div></footer>
+<footer>
+  <div class="wrap">
+    <div><strong>nusantara-kit</strong>Open source under the MIT license. Contributions welcome.</div>
+    <div><a href="https://github.com/Cathelynnn/nusantara-kit">GitHub</a><a href="https://github.com/Cathelynnn/nusantara-kit/issues">Report an issue</a><a href="https://www.npmjs.com/package/nusantara-kit">npm</a></div>
+  </div>
+</footer>
 
 <script type="module">
 import * as nk from "./lib/index.js";
 const $ = (id) => document.getElementById(id);
+
+(function drawTerraces(){
+  const svg = $("terraces"), W = 1440, H = 340, rows = 13, ns = "http://www.w3.org/2000/svg";
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  for (let i = 0; i < rows; i++) {
+    const t = i / (rows - 1), y0 = 30 + t * (H - 80);
+    const amp = 10 + t * 22, ph = i * 0.55, f = 1.3 + (i % 3) * 0.25;
+    let d = "";
+    for (let x = -20; x <= W + 20; x += 20) {
+      const y = y0 + Math.sin(x / W * Math.PI * f + ph) * amp + Math.sin(x / 140 + i) * 3;
+      d += (x === -20 ? "M" : "L") + x + " " + y.toFixed(1) + " ";
+    }
+    const p = document.createElementNS(ns, "path");
+    p.setAttribute("d", d);
+    p.setAttribute("stroke-width", (1 + t * 1.4).toFixed(2));
+    p.setAttribute("opacity", (0.12 + t * 0.4).toFixed(2));
+    p.setAttribute("vector-effect", "non-scaling-stroke");
+    svg.appendChild(p);
+    if (!reduce) {
+      const len = p.getTotalLength();
+      p.style.strokeDasharray = len;
+      p.animate([{ strokeDashoffset: len }, { strokeDashoffset: 0 }], { duration: 1600, delay: i * 70, easing: "cubic-bezier(.2,.7,.2,1)", fill: "backwards" });
+    }
+  }
+})();
+
+const heroIn = $("hero-in"), words = $("hero-words"), call = $("hero-call");
+function hero() {
+  const digits = heroIn.value.replace(/\D/g, "").replace(/^0+(?=\d)/, "").slice(0, 18);
+  if (!digits) { heroIn.value = ""; words.textContent = "ketik sebuah angka"; call.innerHTML = "<b>terbilang</b>()"; return; }
+  const n = digits.length > 15 ? BigInt(digits) : Number(digits);
+  const pos = heroIn.selectionStart ?? heroIn.value.length, before = heroIn.value.length;
+  heroIn.value = digits.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  if (document.activeElement === heroIn) { const p = Math.max(0, pos + heroIn.value.length - before); heroIn.setSelectionRange(p, p); }
+  const text = nk.terbilang(n, { rupiah: true });
+  const w = text.split(" "), last = w.pop();
+  words.innerHTML = (w.length ? w.join(" ") + " " : "") + "<mark>" + last + "</mark>";
+  const L = text.length;
+  words.style.setProperty("--fs", L < 30 ? "clamp(48px,11vw,128px)" : L < 60 ? "clamp(40px,8.5vw,104px)" : L < 100 ? "clamp(34px,6.5vw,80px)" : "clamp(28px,4.8vw,60px)");
+  call.innerHTML = `<b>terbilang</b>(${digits}${digits.length > 15 ? "n" : ""}, { rupiah: true })`;
+}
+heroIn.addEventListener("input", hero); hero();
+
 const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
 const val = (v) => v === null || v === undefined ? '<span class="bad">null</span>'
   : typeof v === "number" ? `<span class="n">${Number.isNaN(v) ? "NaN" : v}</span>`
   : typeof v === "boolean" ? `<span class="n">${v}</span>`
   : `<span class="s">"${esc(v)}"</span>`;
-const line = (call, v) => `<span class="k">${esc(call)}</span>\n  → ${val(v)}`;
+const line = (c, v) => `<span class="k">${esc(c)}</span>\n  → ${val(v)}`;
 const obj = (o) => o ? "{\n" + Object.entries(o).map(([k, v]) => `  ${k}: ${val(v)}`).join(",\n") + "\n}" : val(null);
 const safe = (fn) => { try { return fn(); } catch (e) { return `<span class="bad">${esc(e.message)}</span>`; } };
 
@@ -273,53 +267,28 @@ function rp() {
   const raw = $("in-rp").value.trim();
   const n = /^[\d.]+$/.test(raw) && (raw.match(/\./g) || []).length <= 1 ? Number(raw) : nk.parseRupiah(raw);
   $("out-rp").innerHTML = safe(() => {
-    if (!raw || Number.isNaN(n)) return '<span class="bad">Not a number</span>';
-    return [
-      line(`formatRupiah(${n})`, nk.formatRupiah(n)),
-      line(`terbilang(${n})`, nk.terbilang(n)),
-      Number.isInteger(n) ? line(`terbilang(${n}, { rupiah: true, capitalize: true })`, nk.terbilang(n, { rupiah: true, capitalize: true })) : "",
-      line(`singkatAngka(${n})`, nk.singkatAngka(n)),
-    ].filter(Boolean).join("\n\n");
+    if (!raw || Number.isNaN(n)) return '<span class="bad">Enter a number, for example 1500000</span>';
+    return [line(`formatRupiah(${n})`, nk.formatRupiah(n)), line(`terbilang(${n})`, nk.terbilang(n)), line(`singkatAngka(${n})`, nk.singkatAngka(n))].join("\n\n");
   });
 }
-function nik() {
-  const v = $("in-nik").value.trim();
-  $("out-nik").innerHTML = safe(() =>
-    `<span class="k">isValidNik("${esc(v)}")</span>\n  → ${val(nk.isValidNik(v))}\n\n<span class="k">parseNik("${esc(v)}")</span>\n${obj(nk.parseNik(v))}`);
-}
-function hp() {
-  const v = $("in-hp").value;
-  $("out-hp").innerHTML = safe(() => [
-    line(`normalizePhone("${v}")`, nk.normalizePhone(v)),
-    line(`formatPhone("${v}")`, nk.formatPhone(v)),
-    line(`detectOperator("${v}")`, nk.detectOperator(v)),
-    line(`isValidPhone("${v}")`, nk.isValidPhone(v)),
-  ].join("\n\n"));
-}
-function plat() {
-  const v = $("in-plat").value;
-  $("out-plat").innerHTML = safe(() =>
-    `${line(`isValidPlat("${v}")`, nk.isValidPlat(v))}\n\n<span class="k">parsePlat("${esc(v)}")</span>\n${obj(nk.parsePlat(v))}`);
-}
+function nik() { const v = $("in-nik").value.trim();
+  $("out-nik").innerHTML = safe(() => `${line(`isValidNik("${v}")`, nk.isValidNik(v))}\n\n<span class="k">parseNik("${esc(v)}")</span>\n${obj(nk.parseNik(v))}`); }
+function hp() { const v = $("in-hp").value;
+  $("out-hp").innerHTML = safe(() => [line(`normalizePhone("${v}")`, nk.normalizePhone(v)), line(`formatPhone("${v}")`, nk.formatPhone(v)), line(`detectOperator("${v}")`, nk.detectOperator(v))].join("\n\n")); }
+function plat() { const v = $("in-plat").value;
+  $("out-plat").innerHTML = safe(() => `${line(`isValidPlat("${v}")`, nk.isValidPlat(v))}\n\n<span class="k">parsePlat("${esc(v)}")</span>\n${obj(nk.parsePlat(v))}`); }
 function tgl() {
-  const s = $("in-tgl").value; const n = parseInt($("in-n").value, 10) || 0;
+  const s = $("in-tgl").value, n = parseInt($("in-n").value, 10) || 0;
   if (!s) { $("out-tgl").innerHTML = ""; return; }
-  const [y, m, d] = s.split("-").map(Number); const date = new Date(y, m - 1, d);
-  $("out-tgl").innerHTML = safe(() => {
-    const libur = nk.namaLiburTetap(date);
-    return [
-      line(`formatTanggal(date, { hari: true })`, nk.formatTanggal(date, { hari: true })),
-      line(`isHariKerja(date)`, nk.isHariKerja(date)) + (libur ? `  <span class="c">// ${esc(libur)}</span>` : ""),
-      line(`tambahHariKerja(date, ${n})`, nk.formatTanggal(nk.tambahHariKerja(date, n), { hari: true })),
-      line(`waktuRelatif(date)`, nk.waktuRelatif(date)),
-    ].join("\n\n");
-  });
+  const [y, m, d] = s.split("-").map(Number), date = new Date(y, m - 1, d);
+  $("out-tgl").innerHTML = safe(() => { const lib = nk.namaLiburTetap(date); return [
+    line(`formatTanggal(date, { hari: true })`, nk.formatTanggal(date, { hari: true })),
+    line(`isHariKerja(date)`, nk.isHariKerja(date)) + (lib ? `  <span class="c">// ${esc(lib)}</span>` : ""),
+    line(`tambahHariKerja(date, ${n})`, nk.formatTanggal(nk.tambahHariKerja(date, n), { hari: true })),
+  ].join("\n\n"); });
 }
-const runners = { rp, nik, hp, plat, tgl };
-[["in-rp", rp], ["in-nik", nik], ["in-hp", hp], ["in-plat", plat], ["in-tgl", tgl], ["in-n", tgl]]
-  .forEach(([id, fn]) => $(id).addEventListener("input", fn));
-Object.values(runners).forEach((f) => f());
-
+[["in-rp", rp], ["in-nik", nik], ["in-hp", hp], ["in-plat", plat], ["in-tgl", tgl], ["in-n", tgl]].forEach(([id, fn]) => $(id).addEventListener("input", fn));
+[rp, nik, hp, plat, tgl].forEach((f) => f());
 document.querySelectorAll(".tab").forEach((t) => t.addEventListener("click", () => {
   document.querySelectorAll(".tab").forEach((x) => x.classList.toggle("on", x === t));
   document.querySelectorAll(".panel").forEach((p) => p.hidden = p.id !== "p-" + t.dataset.t);
@@ -327,9 +296,9 @@ document.querySelectorAll(".tab").forEach((t) => t.addEventListener("click", () 
 </script>
 <script>
 document.getElementById("copyBtn").addEventListener("click", async (e) => {
-  try { await navigator.clipboard.writeText(document.getElementById("cmd").textContent); e.target.textContent = "Copied!"; }
-  catch { e.target.textContent = "Select & copy"; }
-  setTimeout(() => e.target.textContent = "Copy", 1500);
+  try { await navigator.clipboard.writeText("npm install nusantara-kit"); e.target.textContent = "Copied"; }
+  catch { e.target.textContent = "Select to copy"; }
+  setTimeout(() => e.target.textContent = "Copy", 1600);
 });
 </script>
 </body>
